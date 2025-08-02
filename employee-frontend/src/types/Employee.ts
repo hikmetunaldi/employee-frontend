@@ -15,6 +15,3 @@ export interface Employee {
     companyId: number | null;
     companyName: string;
 }
-
-
-
