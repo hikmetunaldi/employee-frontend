@@ -1,4 +1,3 @@
-/* Ana root container - tam genişlik */
 #root {
   width: 100%;
   max-width: none;
@@ -7,22 +6,21 @@
   min-height: 100vh;
 }
 
-/* Body ve html tam genişlik */
+
 html,
 body {
   width: 100%;
   margin: 0;
   padding: 0;
   overflow-x: hidden;
-  /* Yatay kaydırma çubuğunu engelle */
 }
 
-/* Genel reset */
+
 * {
   box-sizing: border-box;
 }
 
-/* Logo animasyonları (varsa) */
+
 .logo {
   height: 6em;
   padding: 1.5em;
@@ -62,13 +60,13 @@ body {
   color: #888;
 }
 
-/* Tablo responsive özellikleri */
+
 .table-container {
   width: 100%;
   overflow-x: auto;
 }
 
-/* Mobil responsive */
+
 @media (max-width: 768px) {
   .table-container {
     font-size: 12px;
@@ -80,7 +78,7 @@ body {
   }
 }
 
-/* Tablet responsive */
+
 @media (max-width: 1024px) and (min-width: 769px) {
   .table-container {
     font-size: 13px;
@@ -92,7 +90,7 @@ body {
   }
 }
 
-/* Büyük ekranlar için */
+
 @media (min-width: 1025px) {
   .table-container {
     font-size: 14px;

@@ -25,13 +25,11 @@ const EmployeeList: React.FC = () => {
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
 
-    // Filtre state'leri
     const [showFilterMenu, setShowFilterMenu] = useState(false);
     const [activeFilter, setActiveFilter] = useState<string | null>(null);
     const [filterValue, setFilterValue] = useState('');
     const [secondFilterValue, setSecondFilterValue] = useState('');
 
-    // Company ve Department listeleri
     const [companies, setCompanies] = useState<Company[]>([]);
     const [departments, setDepartments] = useState<Department[]>([]);
     const [filteredDepartments, setFilteredDepartments] = useState<Department[]>([]);
@@ -61,7 +59,6 @@ const EmployeeList: React.FC = () => {
         }
     };
 
-    // Company ve Department listelerini backend'den çek
     const fetchCompaniesAndDepartments = async () => {
         try {
             const [companiesData, departmentsData] = await Promise.all([
@@ -86,22 +83,19 @@ const EmployeeList: React.FC = () => {
         }
     }, [isAuthenticated]);
 
-    // Company seçildiğinde department'ları filtrele
     useEffect(() => {
         if (activeFilter === 'companyAndDepartment' && filterValue) {
             const selectedCompany = companies.find(c => c.name === filterValue);
             if (selectedCompany) {
-                // Department'ları company'ye göre filtrele
                 const filtered = departments.filter(d => d.companyName === selectedCompany.name);
                 setFilteredDepartments(filtered);
-                setSecondFilterValue(''); // Department seçimini sıfırla
+                setSecondFilterValue('');
             }
         } else {
             setFilteredDepartments(departments);
         }
     }, [filterValue, companies, departments, activeFilter]);
 
-    // Dışarı tıklayınca menüyü kapat
     useEffect(() => {
         const handleClickOutside = (event: MouseEvent) => {
             if (showFilterMenu) {
@@ -154,7 +148,6 @@ const EmployeeList: React.FC = () => {
         navigate(`/employee/update/${employee.id}`);
     };
 
-    // Tüm filtre seçenekleri
     const filterOptions = [
         { key: 'firstName', label: 'Ad ile Ara', type: 'text' },
         { key: 'lastName', label: 'Soyad ile Ara', type: 'text' },
@@ -170,7 +163,6 @@ const EmployeeList: React.FC = () => {
             return;
         }
 
-        // Double input'lar için kontrol
         if (['firstNameAndLastName', 'companyAndDepartment'].includes(activeFilter)) {
             if (!filterValue.trim() || !secondFilterValue.trim()) {
                 alert('Lütfen her iki değeri de girin.');
@@ -245,7 +237,6 @@ const EmployeeList: React.FC = () => {
         fetchEmployees();
     };
 
-    // Filtre menüsünü açarken eski aramaları temizle
     const openFilterMenu = () => {
         setActiveFilter(null);
         setFilterValue('');
@@ -259,11 +250,9 @@ const EmployeeList: React.FC = () => {
 
     return (
         <div className="min-h-screen bg-gray-50">
-            {/* Ana Container - Tam ekran genişlik */}
             <div className="w-full px-4 sm:px-6 py-6">
                 <h1 className="text-2xl font-bold mb-6 text-center text-gray-800">Personel Listesi</h1>
 
-                {/* Filtre Butonu */}
                 <div className="mb-6 flex justify-end">
                     <div className="relative filter-menu-container">
                         <button
@@ -277,13 +266,11 @@ const EmployeeList: React.FC = () => {
                             Filtrele
                         </button>
 
-                        {/* Filtre Dropdown Menüsü */}
                         {showFilterMenu && (
                             <div className="absolute right-0 mt-2 w-96 bg-white border border-gray-300 rounded-lg shadow-xl z-20">
                                 <div className="p-6">
                                     <h3 className="text-lg font-semibold mb-4 text-gray-800">Filtre Seçenekleri</h3>
 
-                                    {/* Filtre Seçimi */}
                                     <div className="mb-4">
                                         <label className="block text-sm font-medium text-gray-700 mb-2">
                                             Filtre Türü:
@@ -306,10 +293,8 @@ const EmployeeList: React.FC = () => {
                                         </select>
                                     </div>
 
-                                    {/* Değer Girişleri */}
                                     {activeFilter && (
                                         <div className="mb-6 space-y-4">
-                                            {/* Tek text input */}
                                             {['firstName', 'lastName', 'identityNumber'].includes(activeFilter) && (
                                                 <div>
                                                     <label className="block text-sm font-medium text-gray-700 mb-2">
@@ -326,8 +311,6 @@ const EmployeeList: React.FC = () => {
                                                     />
                                                 </div>
                                             )}
-
-                                            {/* Çift text input (Ad + Soyad) */}
                                             {activeFilter === 'firstNameAndLastName' && (
                                                 <>
                                                     <div>
@@ -354,7 +337,6 @@ const EmployeeList: React.FC = () => {
                                                 </>
                                             )}
 
-                                            {/* Company select */}
                                             {activeFilter === 'companyName' && (
                                                 <div>
                                                     <label className="block text-sm font-medium text-gray-700 mb-2">Şirket:</label>
@@ -373,7 +355,6 @@ const EmployeeList: React.FC = () => {
                                                 </div>
                                             )}
 
-                                            {/* Company + Department çift select */}
                                             {activeFilter === 'companyAndDepartment' && (
                                                 <>
                                                     <div>
@@ -415,7 +396,6 @@ const EmployeeList: React.FC = () => {
                                         </div>
                                     )}
 
-                                    {/* Butonlar */}
                                     <div className="flex gap-3">
                                         <button
                                             onClick={handleFilterSearch}
@@ -464,7 +444,6 @@ const EmployeeList: React.FC = () => {
                     </div>
                 )}
 
-                {/* Responsive Tablo - Yan kaydırma olmadan */}
                 <div className="bg-white rounded-lg shadow-lg overflow-hidden">
                     <div className="overflow-x-auto">
                         <table className="w-full table-fixed border-collapse">
@@ -544,7 +523,6 @@ const EmployeeList: React.FC = () => {
                     </div>
                 </div>
 
-                {/* Personel sayısı */}
                 {employees.length > 0 && (
                     <div className="mt-4 text-center text-gray-600">
                         Toplam {employees.length} personel gösteriliyor

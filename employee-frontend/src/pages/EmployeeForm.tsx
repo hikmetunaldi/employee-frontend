@@ -119,7 +119,6 @@ const EmployeeForm = () => {
                     gap: '1.5rem',
                     marginBottom: '2rem'
                 }}>
-                    {/* İlk 4 alan */}
                     <div>
                         <label style={{ display: 'block', fontWeight: 'bold', marginBottom: '0.5rem', color: '#333' }}>
                             Ad
@@ -204,7 +203,6 @@ const EmployeeForm = () => {
                         />
                     </div>
 
-                    {/* İkinci 4 alan */}
                     <div>
                         <label style={{ display: 'block', fontWeight: 'bold', marginBottom: '0.5rem', color: '#333' }}>
                             Telefon
@@ -289,7 +287,6 @@ const EmployeeForm = () => {
                         />
                     </div>
 
-                    {/* Üçüncü 4 alan */}
                     <div>
                         <label style={{ display: 'block', fontWeight: 'bold', marginBottom: '0.5rem', color: '#333' }}>
                             Cinsiyet
@@ -402,7 +399,6 @@ const EmployeeForm = () => {
                     </div>
                 </div>
 
-                {/* Butonlar */}
                 <div style={{
                     display: 'flex',
                     justifyContent: 'space-between',
